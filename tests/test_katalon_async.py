@@ -6,4 +6,5 @@ from pages.kurahealthcare_async import KuraHealth as KHasync
 async def test_async_kurahome(async_page:asyncpage):
     kura = KHasync(async_page)
     await kura.goto_homepage()
+    await async_page.wait_for_load_state('networkidle')
     assert async_page.url == kura.url
